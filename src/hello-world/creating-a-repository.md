@@ -10,7 +10,7 @@ create any version control repository for us, so we can do it ourselves.
 
 ```console
 $ cargo new hello-world --vcs=none
-     Created binary (application) `hello-world` package
+    Creating binary (application) `hello-world` package
 $ cd hello-world
 ```
 
@@ -27,7 +27,7 @@ Perfect. Now, this is kind of funny, but `jj` doesn't have an equivalent of
 `.gitignore`, and instead, just supports `.gitignore`. So let's put this in
 a `.gitignore` file:
 
-```console
+```text
 /target/
 ```
 
@@ -35,17 +35,23 @@ If you're using another language, you may want to add something like
 `node_modules` if you're in JavaScript, or the equivalent of whatever language
 you're using.
 
-Now that we've got a project, let's initialize our repository:
+Let's run the program once. That gives us a `Cargo.lock` file to
+commit, and a `target` directory full of things we just agreed to ignore.
 
 ```console
+$ cargo run --quiet
+Hello, world!
 $ jj git init
-Initialized repo in "."
+$ jj git colocation status
 ```
 
-Now, you may be wondering, "why not just `jj init`?" The deal is this: the
-native repository format is still a work in progress. So we're creating a
-repository that's backed by a real `git` repository, because in practice, this
-early in `jj`'s life, that's the right thing to do.
+Why `jj git init`? We want Git to store the commits. The stock
+`jj` 0.48 command line doesn't have a separate `jj init` command.
+By default this also gives us a *colocated* repository. Git and
+`jj` share the files in this directory. `jj git init --no-colocate`
+would still use Git for storage, without a Git checkout alongside
+our `jj` files.
 
-Anyway, now we've got a repository! In the next section, we'll take a peek
-inside.
+Already have a Git checkout? You can run `jj git init --colocate` at
+the root of a clean practice clone. We'll [try that route](../sharing-code/joining.md)
+later. For now, stay in `hello-world` and let's see what `jj` found.

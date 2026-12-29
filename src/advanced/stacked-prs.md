@@ -1,11 +1,14 @@
 # Stacked PRs
 
 Our little program has said hello to the entire world for quite some
-time now. I'd like it to say hello to *me*.
+time now. I'd like it to say hello to *me*. Start in `hello-world`
+after [landing the first PR](../sharing-code/updating-trunk.md#landing-our-first-pr),
+on a fresh change above `trunk`. Check the output before editing.
 
 ```console
 $ cargo run --quiet -- Ada
 Hello, world!
+Goodbye, world!
 ```
 
 Well, that was rude.
@@ -33,12 +36,15 @@ this section without a GitHub account.
 $ jj new trunk -m "Give the greeting a name"
 ```
 
-Here's my `src/main.rs`. I've inlined the little `print` helper from
-our earlier example to make it easier to see what's going on.
+Keep the documentation above `main`. Replace everything starting at
+`fn main()` with the following. I've inlined our little `print` helper.
+The goodbye still has a job. In a moment, compare **both** lines of
+output with the ones at the top of the page.
 
 ```rust
 fn main() {
     println!("{}", greeting("world"));
+    println!("Goodbye, world!");
 }
 
 fn greeting(name: &str) -> String {
@@ -49,6 +55,7 @@ fn greeting(name: &str) -> String {
 ```console
 $ cargo run --quiet
 Hello, world!
+Goodbye, world!
 $ jj diff
 $ jj bookmark create greeting -r @
 $ jj new -m "Read the name from the command line"
@@ -64,14 +71,17 @@ that function we just wrote! Change only `main` this time.
 fn main() {
     let name = std::env::args().nth(1).unwrap_or_else(|| "world".into());
     println!("{}", greeting(&name));
+    println!("Goodbye, world!");
 }
 ```
 
 ```console
 $ cargo run --quiet -- Ada
 Hello, Ada!
+Goodbye, world!
 $ cargo run --quiet
 Hello, world!
+Goodbye, world!
 $ jj bookmark create greet-by-name -r @
 $ jj log -r 'trunk..greet-by-name'
 @  zlkvuovm reader@example.com 2026-12-29 08:20:04 greet-by-name 1d3d1f79
@@ -97,16 +107,18 @@ $ jj diff --from greeting --to greet-by-name
 Does the second diff include the definition of `greeting` as an
 addition? It shouldn't. Both sides of that diff already have it!
 
-If you're following along on GitHub, push both bookmarks to your
-example repository. We're using two branches in the **same** repository
-as `trunk` here.
+You can push both bookmarks to the local practice remote, or to
+your own example repository on GitHub. We're using two branches
+in the **same** repository as `trunk`. Check the dry run first.
 
 ```console
+$ jj git push --remote origin -b greeting -b greet-by-name --dry-run
 $ jj git push --remote origin -b greeting -b greet-by-name
 ```
 
-When you open the pull requests, pay particular attention to the two
-little menus above the diff.
+On GitHub, pay particular attention to the two menus above the diff.
+With a local remote, review the corresponding pairs with `jj diff`
+as we just did, adding `@origin` to each bookmark name.
 
 | Pull request | base | compare |
 | --- | --- | --- |
@@ -148,7 +160,7 @@ Rebased 1 descendant commits onto updated working copy.
 Working copy changes:
 M src/main.rs
 Working copy  (@) : qmvxqsmy 762309a7 greeting* | Give the greeting a name
-Parent commit (@-): qnntuvyv 1143e727 trunk | Write a contributing guide
+Parent commit (@-): qnntuvyv 1143e727 trunk | (empty) Merge first PR
 $ jj log -r 'trunk..greet-by-name'
 ○  zlkvuovm reader@example.com 2026-12-29 08:20:05 greet-by-name* 99312fcb
 │  Read the name from the command line
@@ -184,27 +196,51 @@ $ jj git push --remote origin -b greeting -b greet-by-name
 
 ## Landing the stack
 
-If you're working locally, you can skip ahead to [workspaces](workspaces.md).
-We'll start that example from `trunk`, so it's fine to leave the stack
-as it is.
+If you skipped pushing altogether, leave the stack as it is and
+continue to [workspaces](workspaces.md).
+
+With our local server, play the maintainer again in `maintainer`.
+Fetch, check that the lower change contains just the refactoring
+and its test, and merge it. If you'd like to practice the
+squash case instead, use `jj new trunk -m "Squash greeting PR"`
+and `jj restore --from greeting@origin src/main.rs` in place of
+the `jj new trunk greeting@origin` line. This works here because
+we've checked the diff, the PR changes one file, and there's no
+other new work on trunk.
+
+```console
+$ jj git fetch --remote origin
+$ jj diff --from trunk --to greeting@origin
+$ jj new trunk greeting@origin -m "Merge greeting"
+$ cargo test
+$ jj bookmark advance trunk
+$ jj git push --remote origin -b trunk --dry-run
+$ jj git push --remote origin -b trunk
+```
+
+Return to `hello-world`.
 
 On GitHub, merge #1 first. Keep its branch around until you've checked
 the base of #2. [Change the base](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request)
-of #2 to `trunk` if necessary. Now let's see what actually landed.
+of #2 to `trunk` if necessary. In either case, let's see what
+actually landed.
 
 ```console
 $ jj git fetch --remote origin
 $ jj log -r 'trunk@origin..greet-by-name'
 ```
 
-If GitHub merged the original commit, you'll see just the command line
-change. You're done with the hard part. Check the "Files changed" tab
-on #2 and proceed with the review.
+If the merge kept the original commit, you'll see just the command line
+change. Check `jj diff --from trunk@origin --to greet-by-name`.
+Only argument handling should be left. On GitHub check “Files changed”
+on #2 as well. We can leave that PR open for the next exercise.
 
-If GitHub **squashed** #1, you might be looking at *both* changes.
+If GitHub **squashed** or rebased #1, you might be looking at *both* changes.
 Even a squash of one commit can give you a different commit! Check
 that the refactoring and test really did land. In this example, the
-only thing we have left to move is the one commit for #2.
+only thing we have left to move is the one commit for #2. Verify
+`jj log -r 'greet-by-name::'` shows just that commit, with no other
+workspaces depending on it, before running the following commands.
 
 ```console
 $ jj rebase -s greet-by-name -o trunk@origin

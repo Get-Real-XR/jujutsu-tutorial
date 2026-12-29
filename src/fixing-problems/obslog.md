@@ -1,8 +1,8 @@
-# The obslog
+# The evolution log
 
-If you're wondering what an "obslog" is, there's a small historical
-wrinkle here. The command used to be called `jj obslog`. These days
-it's `jj evolog`, short for "evolution log." What exactly is evolving?
+If you've seen `jj obslog` in an older example, that name still
+works as an alias. Since 0.22 the command is `jj evolog`, short
+for “evolution log.” What exactly is evolving?
 
 Let's watch it happen. We're still in `recovery`, with an empty `@`
 above the revert and one file, `goodbye.txt`.
@@ -99,5 +99,5 @@ shows us the drafts of a particular change. Hidden versions can
 eventually be garbage collected, so if there's work you want to keep,
 recover it while you have it and give it a home in your project.
 
-That's a whole lot of log output for two very small files. I wonder
-if we can do something about that.
+So far every earlier version has been hidden. What if two versions
+of the same change are both sitting there in `jj log`?

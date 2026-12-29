@@ -7,12 +7,10 @@ IDs. But what if we want to talk about, for example, a range of commits?
 people say "revision" instead of "commit," and "revset" is just nicer to say
 than "comset", so it stuck.
 
-This sounds pretty intense at first, but I promise it's simpler than you
-think: `jj` supports a functional language to describe revsets. Almost
-every command in `jj` takes a `-r`/`--revision` flag, which is the revision
-to operate on. This defaults to `@`. This means when we do `jj new`, we're
-basically doing `jj new -r @`, that is, create a new change with a parent
-revision of the current working copy.
+We've already used a few. `jj log -r @-` asks for the parents of
+our working copy. `jj new @-` takes the same expression as a
+positional argument. Check the command's help for its default.
+For example, `jj log` without `-r` shows quite a bit more than `@`.
 
 ## Symbols
 
@@ -23,20 +21,21 @@ are other examples of symbols.
 
 ## Operators
 
-Operators let you describe more complex relationships between changes. For
-example, remember how in the squash workflow, we would move the contents of
-the working copy into the parent change? Well, the `-` operator refers to the
-parent of a given revision, and `@` is the change referring to the current
-working copy, so we might say "we squashed the contents of `@` into `@-`. And
-in fact, `jj squash` is short for `jj squash -r @` or equivalently `jj squash
---from @ --into @-`. There are many operators, including, but not limited to:
+With one parent, `jj squash` moves the contents of `@` into `@-`.
+Here's some more punctuation to play with.
 
-* `x & y`: changes that are in both x and y
-* `x | y`: changes that are in either x or y
-* `::x` Ancestors of x
-* `x::` Descendants of x
+| Expression | Commits selected |
+| --- | --- |
+| `x & y` | In both sets |
+| `x \| y` | In either set |
+| `::x` | x and all its ancestors |
+| `x::` | x and all its descendants |
+| `x::y` | Descendants of x that are also ancestors of y, including the endpoints when connected |
+| `x..y` | Ancestors of y, including y, minus x and all its ancestors |
 
-And more. The final bit is the most interesting, and that's functions.
+Try `jj log -r '@-::@'` and `jj log -r '@-..@'`. Here we have
+one parent. Which command included it? Now try swapping the ends
+of the second one. An empty set is a perfectly good answer.
 
 ## Functions
 
@@ -61,38 +60,36 @@ Now we can understand `heads(all())` from before: these are two functions, where
 we're asking for the head commits of every commit in the repository.
 
 Revsets are very powerful, and very convenient. Would you like to find every
-commit by me containing the word "print" in the description? Try this:
+commit you wrote containing the word "print" in the description? Try this:
 
 ```console
-$ jj log -r 'author("Steve Klabnik") & description(substring:print)'
+$ jj log -r 'mine() & description(substring:print)'
 ```
 
 Another really useful revset function is `trunk()`:
 
 ```console
 $ jj log -r 'trunk()'
-◉  zzzzzzzz root() 00000000
+◆  zzzzzzzz root() 00000000
 ```
 
-Right now, this doesn't look very useful, but it will be more useful when we
-get into sharing our changes. `trunk()` looks for a remote named `origin` or
-`upstream`, and looks for a `main`, `master`, or `trunk` branch, and then
-provides that. Since we don't have any of those right now, it gives us the same
-as `root()`.
+That's the empty root in our new repository. `trunk()` is a
+configurable alias for the shared line of development. The default
+looks for common names like `main`, `master` and `trunk` on `origin`
+or `upstream`. Cloning a project can set it to a particular remote
+bookmark. `trunk` without parentheses is a literal name. We'll give
+it a job in a few pages.
 
-Additionally, on the `jj` Discord, several folks have settled on this as a
-decent revset for larger repositories:
+One last question. Which branch has a README?
 
 ```console
-$ jj log -r '@ | ancestors(remote_bookmarks().., 2) | trunk()'
+$ jj log -r 'heads(all()) & files("README.md")'
 ```
 
-This will show the history from the working copy, some detail about remote
-branches, as well as the trunk. What's good varies between what you're trying
-to do and what your repository looks like, so experiment with some of this
-stuff to find something that works well for you.
+`files` tests the paths *changed* by a commit. Here the documentation
+change added the file. In a longer history, a head could contain a
+README that it inherited without ever touching it.
 
-Revsets are very powerful, and you'll learn some useful ones as you explore
-more. At some point, we'll even talk about how to create custom aliases for
-revsets, but for now, let's get back to dealing with branches and how to merge
-them.
+`jj help -k revsets` has the whole language. Later we'll [give our
+own expressions names](../customization/configuring-jj.md).
+For now let's merge our branches.

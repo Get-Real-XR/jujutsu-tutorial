@@ -4,11 +4,12 @@ So here is our current workflow:
 
 1. Create new repositories with `jj git init`.
 2. To start working on a new change, use `jj new`.
-3. To describe a change so humans can understand them, use `jj describe`.
+3. Give a change a human-readable description with `jj describe`.
 4. We can look at our work with `jj st`.
 5. When we're done, we can start our next change with `jj new`.
 
-Finally, we can review our repository's contents with `jj log`.
+Finally, we can review our repository's contents with `jj log` and
+examine one change with `jj show`.
 
 This is... pretty simple! We don't need that many concepts to get started.
 Of course, we aren't yet able to do some very important things like "share our

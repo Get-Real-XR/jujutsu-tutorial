@@ -7,8 +7,10 @@ that let us collaborate.
 
 Here's what we're going to learn:
 
-* Using named branches in `jj`
+* Using bookmarks to name branches in `jj`
 * Working with remotes, e.g., GitHub
-* Adding commits to a pull request
+* Joining an existing project and reviewing a pull request
+* Adding commits or revising an earlier patch
 * Updating an open pull request when `trunk` changes
-* How to use `jj` with Gerrit rather than GitHub
+* Resolving a bookmark conflict in two clones
+* Using `jj` with Gerrit

@@ -24,7 +24,7 @@ $ jj st
 Working copy changes:
 A example.txt
 Working copy  (@) : zwqkmmzt 5ba5e054 Write some documentation
-Parent commit (@-): vknkkmxy 1f0a1d55 trunk | Merge greeting (#1)
+Parent commit (@-): vknkkmxy 1f0a1d55 trunk | (empty) Merge greeting
 ```
 
 Now let's check something on `trunk`. Pick a new directory *next to*
@@ -41,6 +41,13 @@ The name `check` is for `jj`. The directory `../hello-check` is for
 us. When you tell `jj workspace add` to use `-r trunk`, it does the
 equivalent of a `jj new trunk` over in the new directory.
 
+What if we leave off `-r`? In 0.48 the default is the closest
+immutable ancestors of our working copy, `heads(::@ & immutable())`.
+That keeps workspaces from sharing unfinished history by accident.
+You can configure it with `revsets.workspace-add`. To start from
+your current parents explicitly, use `-r @-`. Here I want `trunk`
+regardless of what else I'm editing.
+
 In your **second** terminal, move over there.
 
 ```console
@@ -49,6 +56,7 @@ $ jj st
 The working copy has no changes.
 $ cargo run --quiet
 Hello, world!
+Goodbye, world!
 ```
 
 No `example.txt`! Let's give the second working copy something of its own.
@@ -140,5 +148,5 @@ there on disk. Once you've checked its contents, you can move
 `hello-check` to the trash. Keep the original project directory around!
 That's where the repository that our workspaces share lives.
 
-Depending on how you got started, `jj` may have said something about
-a *Git worktree* when you added that workspace. What's Git doing here?
+That went pretty smoothly. What happens when somebody else is
+working in the second directory while we edit the first one?

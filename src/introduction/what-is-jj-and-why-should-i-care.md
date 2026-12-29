@@ -21,10 +21,14 @@ your VCS sandbox that are very difficult with `git`.
 I know that sounds like a huge claim, but I believe that the rest of this
 tutorial will show you why.
 
-There's one other reason you should be interested in giving `jj` a try: it has
-a `git` compatible backend, and so you can use `jj` on your own, without requiring anyone
-else you're working with to convert too. This means that there's no real
-downside to giving it a shot; if it's not for you, you're not giving up all of
-the history you wrote with it, and can go right back to `git` with no issues.
+There's one other reason to give `jj` a try. Everyone else on your
+project can keep using Git. You can even use the same checkout!
 
-[jj]: https://github.com/martinvonz/jj
+There is a little wrinkle there. Git can see the commits, but if you
+clone a repository with Git, what name will you use to find that
+experiment you never gave a branch name? We'll [try exactly that](../advanced/colocated-repositories.md).
+Before leaving `jj`, give work you want to keep a Git branch and check
+what made it across. Keep the original repository for its local operation
+log and earlier drafts.
+
+[jj]: https://github.com/jj-vcs/jj

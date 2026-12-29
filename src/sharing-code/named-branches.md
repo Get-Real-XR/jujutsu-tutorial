@@ -1,91 +1,68 @@
-# Using named branches in `jj`
+# Bookmarks and named branches
 
-Named branches (or, starting with `jj 0.22`, "bookmarks") are mostly an interoperability feature in `jj`; other than some
-sort of "main branch" that indicates where shared history lives, other branches
-aren't necessary to get work done. However, if you use a tool like GitHub, which
-bases a lot of its functionality around `git` branches, then you'll end up using
-more than one named branch.
+We've managed to make several branches without coming up with a single
+branch name. Unfortunately, “the one where I took out the goodbye
+for the second time” is going to be a little hard to type into GitHub.
 
-To create a named branch (bookmark) in `jj`, we can use `jj bookmark create`:
+Back in `hello-world`, make sure `@` is “remove goodbye message.”
+Let's give it a **bookmark**.
 
 ```console
 $ jj bookmark create trunk
-$ jj log --limit 2
-@  povouosx steve@steveklabnik.com 2024-03-01 18:12:43.000 -06:00 trunk f68d1623
-│  remove goodbye message
-◉  vvmrvwuz steve@steveklabnik.com 2024-03-01 17:49:07.000 -06:00 d41c079b
-│  refactor printing
+$ jj log -r 'ancestors(trunk, 2)'
+$ jj bookmark list
 ```
 
-I like the name `trunk` here, but you can use `main` if you prefer, whatever you
-like really. But if we look on the right hand side of the first log line above,
-we can see `trunk` as an identifier here. We can use the name `trunk` as a
-revision or use it in a revset if we'd like:
+I like `trunk`. You might prefer `main`. It's an ordinary local name
+and it works anywhere we've used a change ID. `trunk()`, the revset
+alias, can still point at the empty root. We haven't told a remote
+about our little project yet.
+
+## Where will the name go?
 
 ```console
-> jj log -r 'ancestors(trunk, 2)'
-@  povouosx steve@steveklabnik.com 2024-03-01 18:12:43.000 -06:00 trunk f68d1623
-│  remove goodbye message
-◉  vvmrvwuz steve@steveklabnik.com 2024-03-01 17:49:07.000 -06:00 d41c079b
-│  refactor printing
-~
+$ jj new
+$ jj log -n 2
 ```
 
-One interesting thing about branches in `jj` that's different than branches
-in `git` is that branches do not automatically move. For example, let's make a
-new change:
+If you're used to Git, you may be a little surprised. `trunk` is
+still at “remove goodbye message.” Creating a child left the bookmark
+alone. Let's move it ourselves.
 
 ```console
-> jj new
-Working copy now at: pzkrzopz 3f14c03f (empty) (no description set)
-Parent commit      : povouosx 7ec11c41 trunk | remove goodbye message
-> jj log
-@  pzkrzopz steve@steveklabnik.com 2024-03-01 22:41:37.000 -06:00 fcf669c5
-│  (empty) (no description set)
-│ ◉  qtlkpytx steve@steveklabnik.com 2024-03-01 20:09:25.000 -06:00 e6667f9e
-├─╯  (empty) (no description set)
-◉  povouosx steve@steveklabnik.com 2024-03-01 18:12:43.000 -06:00 trunk f68d1623
-│  remove goodbye message
+$ jj bookmark advance trunk --to @
+$ jj log -n 2
 ```
 
-Oh look, we have an extra empty commit lying around. That happens sometimes,
-let's forget about it:
+You might get a warning that the new target is empty. Fair enough.
+I was about to publish an empty commit with no description. Let's
+put it back.
 
 ```console
-> jj abandon qt
-Abandoned commit qtlkpytx e6667f9e (empty) (no description set)
-> jj log --limit 3
-@  pzkrzopz steve@steveklabnik.com 2024-03-01 22:41:37.000 -06:00 fcf669c5
-│  (empty) (no description set)
-◉  povouosx steve@steveklabnik.com 2024-03-01 18:12:43.000 -06:00 trunk f68d1623
-│  remove goodbye message
-◉  vvmrvwuz steve@steveklabnik.com 2024-03-01 17:49:07.000 -06:00 d41c079b
-│  refactor printing
+$ jj show -s @-
+$ jj bookmark move trunk --to @-
+Warning: Moving bookmarks backwards or sideways: trunk
+$ jj bookmark list
+$ jj edit @-
 ```
 
-Even though `@` has moved to `pzkrzopz`, `trunk` is still at `povouosx`. This
-behavior is a bit surprising for folks coming from `git`, though it fits in with
-`jj` more nicely, I think.
+Read the warning carefully. In `jj` 0.48 the move **already happened**.
+Older instructions may use `--allow-backwards`. That flag is now a
+deprecated no-op. Our little experiment was entirely local.
 
-Regardless, let's update `trunk` to point at `@`:
+| I'd like to… | Command |
+| --- | --- |
+| Make a new name and catch a collision | `jj bookmark create NAME -r REV` |
+| Bring an ancestor's name forward | `jj bookmark advance NAME --to REV` |
+| Reposition an existing name | `jj bookmark move NAME --to REV` |
+| Set a name whether or not it exists | `jj bookmark set NAME -r REV` |
+
+Now for the funny part. If we *rewrite* a change that has a bookmark,
+the bookmark usually follows it. And when we fetch, a tracking
+bookmark can move or even develop a conflict. We'll see both shortly.
 
 ```console
-$ jj bookmark set trunk
-Moved 1 bookmarks to pzkrzopz fcf669c5 trunk | (empty) (no description set)
-$ jj log --limit 2
-@  pzkrzopz steve@steveklabnik.com 2024-03-01 22:41:37.000 -06:00 trunk fcf669c5
-│  (empty) (no description set)
-◉  povouosx steve@steveklabnik.com 2024-03-01 18:12:43.000 -06:00 f68d1623
-│  remove goodbye message
+$ jj log -r 'trunk | @'
 ```
 
-If you want to replicate `git`'s behavior, typing an additional command after
-each change is done feels like overkill. But I would argue this is not the right
-way to use `jj`; as you'll see, we'll be either re-writing commits at the tip of
-branches, or doing multiple steps of work before updating where a branch points.
-In practice, it means I check the branch status *before* pushing code, rather
-than as I work. That is, the branch name tends to sit at the same change as the
-remote server, and when it's time to update the remote, that's when I update
-things locally.
-
-Speaking of remotes, let's talk about that next.
+One commit, two ways of referring to it. Time to share it.

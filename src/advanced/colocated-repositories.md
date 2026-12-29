@@ -103,5 +103,27 @@ It still uses Git for storage, and `jj git fetch` and `jj git push`
 still work. The [Git compatibility guide](https://docs.jj-vcs.dev/latest/git-compatibility/)
 has the details.
 
-Now that we have two different ways to get ourselves into trouble,
-let's see how to get back out.
+## What would a Git user see?
+
+We're back in `together` with “Greet Ada” at `@-`. Git thinks our
+working directory is clean. Will someone who clones this directory
+have a branch pointing to Ada?
+
+```console
+$ git branch --contains HEAD
+$ jj bookmark create welcome -r @-
+$ git branch --contains HEAD
+$ git log -1 --oneline welcome
+$ git clone --branch welcome . ../git-reader
+$ git -C ../git-reader show HEAD:greeting.txt
+Hello, Ada!
+```
+
+The first list was empty for me. Creating the bookmark gave Git
+a branch to follow. The fresh Git checkout has our greeting.
+It doesn't have the local `jj` operation log. Before moving back to
+Git, check every line of work you'd like to keep and hang onto the
+original repository until you've verified your copies.
+
+One more experiment before we get into fixing mistakes. Does our
+program have to work in *every* commit?

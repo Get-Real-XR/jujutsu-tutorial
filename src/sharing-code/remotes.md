@@ -1,185 +1,117 @@
 # Working with remotes, e.g., GitHub
 
-We're going to talk about working with remote `git` servers, and using GitHub as
-an example. The same principles apply to any given `git` server, though.
+Our project needs a home. How about the directory next door?
 
-## Pushing our code to GitHub
+## Our own little Git server
 
-The first thing to do is to create the remote server. I have made a GitHub
-project at [https://github.com/steveklabnik/jj-hello-world][gh]. I'm adding it
-as an upstream like this:
+Start in `hello-world`. Choose **one** of these routes.
 
-```console
-> jj git remote add origin git@github.com:steveklabnik/jj-hello-world.git
-```
-
-Before we push our commit up, we need to fix our repository:
-
-```console
-$ jj log --limit 2
-@  pzkrzopz steve@steveklabnik.com 2024-03-01 22:41:37.000 -06:00 trunk fcf669c5
-│  (empty) (no description set)
-◉  povouosx steve@steveklabnik.com 2024-03-01 18:12:43.000 -06:00 f68d1623
-│  remove goodbye message
-```
-
-Let's swap `@` back to the previous change, and then abandon this one. We can
-do that like this:
+* For the local exercises, use the two commands below. A bare Git
+  repository stores the history without checking out the files.
+* For GitHub, create an **empty repository of your own**. Leave out
+  the initial README and license. Skip the two commands below and
+  use `jj git remote add origin URL` with your repository's clone
+  URL in place of `URL`. Check that `trunk` is the default branch
+  on the site after the first push.
 
 ```console
-$ jj edit @-
-Working copy now at: povouosx f68d1623 remove goodbye message
-Parent commit      : vvmrvwuz d41c079b refactor printing
-$ jj bookmark set trunk --allow-backwards
-Moved 1 bookmarks to povouosx f68d1623 | remove goodbye message
-$ jj abandon pzkrzopz
-Abandoned commit pzkrzopz fcf669c5 (empty) (no description set)
-$ jj log --limit 2
-@  povouosx steve@steveklabnik.com 2024-03-01 18:12:43.000 -06:00 trunk f68d1623
-│  remove goodbye message
-◉  vvmrvwuz steve@steveklabnik.com 2024-03-01 17:49:07.000 -06:00 d41c079b
-│  refactor printing
+$ git init --bare --initial-branch=trunk ../hello-remote.git
+$ jj git remote add origin ../hello-remote.git
 ```
 
-We need the `--allow-backwards` flag to set the `trunk` branch to the previous
-commit because it is a dangerous operation: if we had pushed `trunk`, things
-would get weird when we try and push now. We've kept it all local, so there's no
-issues with doing this.
-
-Anyway, let's push `trunk` up to GitHub:
+That's it for the server. I promised you we'd be working with Git
+users. I didn't say they had to live very far away.
 
 ```console
-$ jj git push
-Changes to push to origin:
-  Add bookmark trunk to f68d16233bdc
-Warning: The working-copy commit in workspace 'default' became immutable, so a new commit has been created on top of it.
-Working copy now at: znurnwmk f853107d (empty) (no description set)
-Parent commit      : povouosx f68d1623 | remove goodbye message
+$ jj git remote list
+$ jj bookmark list --all-remotes
+$ jj log -r trunk
+$ jj git push --remote origin --bookmark trunk --dry-run
 ```
 
-And now our project is up on GitHub!
-
-![new project on github](../images/github-create.png)
-
-
-## Updating the `trunk` branch from GitHub
-
-If you collaborate on a project, as commits land on the main branch, you'll want
-to update your local copy of that branch. I'm going to make a change in the
-GitHub UI:
-
-![creating a commit on github](../images/github-commit.png)
-
-All I did was update the `Cargo.toml` to remove some comments. If you're
-following along, you can make any change you'd like.
-
-Let's fetch those changes:
+Check the destination and look for one addition, `trunk`. The dry
+run hasn't sent it. A plain `jj git push` in our fresh repo would
+warn that it was refusing to create a new remote bookmark. Naming
+the bookmark explicitly lets us say which branch to create.
 
 ```console
-$ jj git fetch
-bookmark: trunk@origin [updated] tracked
-$ jj log --limit 3
-◉  ksrmwuon steve@steveklabnik.com 2024-03-01 23:10:35.000 -06:00 trunk e202b67c
-│  Update Cargo.toml
-│ @  znurnwmk steve@steveklabnik.com 2024-03-01 18:15:00.000 f853107d
-├─╯  (empty) (no description set)
-@  povouosx steve@steveklabnik.com 2024-03-01 18:12:43.000 -06:00 f68d1623
-│  remove goodbye message
-~
+$ jj git push --remote origin --bookmark trunk
+$ jj bookmark list --all-remotes trunk
+$ jj log -n 2
 ```
 
-In this instance, `trunk` did move to the new commit: we asked `jj` to fetch
-information from our origin, and so it's adjusted things to match. However, `@`
-is still at our current commit (ie. the empty commit created by `jj git push`).
+Our Git repository has a branch called `trunk`. `trunk@origin` is
+our local record of where that branch was when we last heard from
+`origin`. We're *tracking* it. If you see `@git` in the list too,
+that's the colocated Git checkout.
 
-Let's fix that:
+Did `jj` make a new empty change for you? On my machine, publishing
+`trunk` made it **immutable**. By default `jj` protects the shared
+history behind `trunk()` from accidental rewrites. Try
+`jj log -r 'trunk & immutable()'`. We can still build on it.
+
+## Opening a pull request
+
+Let's do something about the documentation in `src/main.rs`.
+Make a change on top of `trunk` and add a line immediately before
+`fn main()`. Leave the rest of the file alone.
 
 ```console
-$ jj new trunk
-Working copy now at: vmunwxsk be917d2e (empty) (no description set)
-Parent commit      : ksrmwuon e202b67c trunk | Update Cargo.toml
-Added 0 files, modified 1 files, removed 0 files
+$ jj new trunk -m "add a comment to main"
 ```
 
-Now we're working ahead of our `trunk`.
-
-[gh]: https://github.com/steveklabnik/jj-hello-world
-
-## Creating a pull request
-
-On GitHub, pull requests are tied to a branch. But if you're doing this
-`jj`-native workflow, you aren't really thinking about branch names. Does this
-advantage go away when you start working with pull requests? Not particularly.
-
-Let's make this empty change we're on into a real change. Update `src/main.rs`
-with a new comment:
-
-```rust
-/// A "Hello, world!" program.
-/// 
-/// This is the best implementation of this program to ever exist.
-
+```text
 /// add documentation for main
 fn main() {
-    print("Hello, world!");
-}
-
-// a function that prints a message
-fn print(m: &str) {
-    println!("{m}")
-}
 ```
-
-Then let's add a description, and push our change to GitHub so we can make a PR:
 
 ```console
-$ jj describe -m "add a comment to main"
-Working copy now at: vmunwxsk 9410db49 add a comment to main
-Parent commit      : ksrmwuon e202b67c trunk | Update Cargo.toml
-$ jj git push -c @
-Creating bookmark push-vmunwxsksqvk for revision vmunwxsksqvk
-Changes to push to origin:
-  Add bookmark push-vmunwxsksqvk to 9410db49f9ba
-$ jj log
-@  vmunwxsk steve@steveklabnik.com 2024-03-02 08:27:30.000 -06:00 push-vmunwxsksqvk 9410db49
-│  add a comment to main
-◉  ksrmwuon steve@steveklabnik.com 2024-03-01 23:10:35.000 -06:00 trunk e202b67c
-│  Update Cargo.toml
-~
+$ jj diff
+$ jj bookmark create topic
+$ jj git push --remote origin -b topic --dry-run
+$ jj git push --remote origin -b topic
 ```
 
-We've used `jj git push` to push code to a `git` remote before, but the `-c`
-flag is new: we're asking it to create us a new branch, from the revision `@`.
-And so it did, and gave us the name `push-vmunwxsksqvk`. This is our change
-ID; it's longer because change IDs are actually longer than what's been
-displayed to us, there's just never been a reason to show the whole ID, since
-any unique prefix works: `vmunwxsk` is just as much a unique prefix of
-`vmunwxsksqvk` as `v` is, it's just not the shortest unique prefix.
+`-b` is short for `--bookmark`. Check each dry run before typing
+the command below it. On GitHub open a pull request with base
+`trunk` and compare `topic`. You can see [Steve's original pull
+request](https://github.com/steveklabnik/jj-hello-world/pull/1)
+for an example. Keep yours open. If you're using the local remote,
+we'll do the review ourselves in another checkout.
 
-We can now make a pull request out of this:
+I thought I said we could get away without naming our branches?
+For a future change, try `jj git push --remote origin -c @ --dry-run`
+*instead of* making a bookmark yourself. With the default template,
+`jj` proposes a name like `push-psnurtxqqlpq` from a prefix of
+the change ID. The real push creates and tracks the bookmark.
+It's a regular bookmark. You can move it later. We'll stick with
+`topic` for the rest of the example.
 
-![github showing us we have a branch with recent pushes](../images/new-branch.png)
+## Who else gets a copy?
 
-If you'd like to view this PR, you can find it
-[here](https://github.com/steveklabnik/jj-hello-world/pull/1), though by the
-time you look at it, some changes will have been made! Even the smallest pull
-requests get feedback sometimes, and we're gonna learn two ways of dealing with
-review comments in the next section.
+Without a selection, a push can include tracked bookmarks **and tags**
+in the configured range, by default `remote_bookmarks(remote=…)..@`.
+That's a good reason to name both the remote and the bookmark. If
+someone else has moved the remote branch since we fetched, our
+push can be refused. We'll [make that happen](bookmark-conflicts.md).
 
-## Working with multiple remotes
+In a fork, I like to be able to point at these two arrows.
 
-By default, `jj git push` will push to `origin`, requiring `--remote myfork`
-to push to a fork.
+```text
+project (upstream)  -- fetch -->  my checkout  -- push -->  my fork (origin)
+```
 
-If you wish to push to your fork by default, you can add this line of
-configuration:
+Remote names are local conventions. Check `jj git remote list`.
+Tracking a bookmark doesn't decide where a push goes. For a
+repository-specific default, `jj config path --repo` shows the
+file and `jj config edit --repo` opens it. For instance, in a fork
+with **both** remotes you could use this.
 
 ```toml
 [git]
-fetch = ["origin", "myfork"]
-push = "myfork"
+fetch = ["origin", "upstream"]
+push = "origin"
 ```
 
-This can either go in the repo-specific `.jj/repo/config.toml` or the global
-config if you expect most of your repos to have the same remotes.
-
+Our practice project only needs `origin`. Let's go see what it
+looks like to somebody arriving for the first time.

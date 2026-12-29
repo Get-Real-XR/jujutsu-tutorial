@@ -132,5 +132,20 @@ want to use these aliases in other projects, you can define them at
 the user level instead. The [configuration guide](https://docs.jj-vcs.dev/latest/config/)
 has plenty more things to try.
 
+## Where did you find all that?
+
+Try these when an example looks different on your machine.
+
+```console
+$ jj help -k revsets
+$ jj help -k filesets
+$ jj help -k templates
+$ jj config list --include-defaults ui.paginate
+```
+
+The first three give you the manuals that came with your version.
+The last one shows you a particular setting. Leave off `ui.paginate`
+to browse the rest.
+
 We've got the right changes, but the output still takes up half my
 terminal. Let's do something about those timestamps.

@@ -9,3 +9,4 @@ Here's what we're going to learn:
 * Using `jj describe` to describe our commits in a human-friendly way
 * Using `jj new` to create new changes
 * Viewing the contents of your repository with `jj log`
+* Reading diffs and finding out who wrote a line

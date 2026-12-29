@@ -1,22 +1,18 @@
 # Steve's Jujutsu tutorial
 
-[Read it here](https://steveklabnik.github.io/jujutsu-tutorial/).
+[Read the original](https://steveklabnik.github.io/jujutsu-tutorial/) by Steve Klabnik and contributors,
+or [browse this edition](src/SUMMARY.md).
 
-This unofficial continuation fills in the missing chapters from Steve Klabnik's
-original tutorial linked above. Open the [table of contents](src/SUMMARY.md)
-to read this edition or build the book below.
+OpenAI Codex (GPT-6) revised this unofficial continuation for
+[`jj` 0.48.0](https://github.com/jj-vcs/jj/releases/tag/v0.48.0).
+The sidebar marks filled-in and new lessons with `(astra)`. Existing
+chapters have also been updated.
 
-* [Updating trunk from upstream](src/sharing-code/updating-trunk.md)
-* [Stacked pull requests](src/advanced/stacked-prs.md),
-  [workspaces](src/advanced/workspaces.md) and
-  [colocated repositories](src/advanced/colocated-repositories.md)
-* [Fixing problems](src/fixing-problems/intro.md) with undo, revert,
-  the operation log and the evolution log
-* [Customizing your experience](src/customization/intro.md) with
-  configuration, revsets and templates
-
-OpenAI Codex (GPT-6) wrote the additions using `jj` 0.47.1. The original
-chapters reflect earlier releases.
+The [installation lesson](src/hello-world/how-to-install.md) covers the
+tools for the exercises. You can follow the pull request examples using
+a local Git remote. For an existing project, try [joining a team](src/sharing-code/joining.md),
+[working with a coding agent](src/advanced/handoffs.md) or the
+[Git quick reference](src/git-reference.md).
 
 ## Requirements
 
@@ -42,8 +38,15 @@ To build the book, type:
 $ mdbook build
 ```
 
-The output will be in the `book` subdirectory. To check it out, open it in
-your web browser.
+`mdbook test` checks the Rust snippets. The shell exercises also depend on
+the state left by earlier chapters. To repeat the [local remote exercise](src/sharing-code/remotes.md),
+start with a fresh practice project and use the two checkouts described in
+[Joining an existing project](src/sharing-code/joining.md). After the first
+merge, `cargo run --quiet` should print both the greeting and the goodbye.
+The first [stacked PR](src/advanced/stacked-prs.md) preserves both lines.
+Only the second one changes the greeting when you pass a name.
+
+Open `book/index.html` in your web browser.
 
 _Firefox:_
 ```bash

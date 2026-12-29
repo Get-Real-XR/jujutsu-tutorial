@@ -7,20 +7,22 @@ the output of commands in `jj`.
 A bunch of commands support `-T` or `--template` to allow you to customize their
 output. For example, right now `@` is on an empty commit, so let's refresh
 ourselves on what the default log looks like for its parent. Here's an example
-from the tutorial's own repository.
+from our recovery repository.
 
 ```text
 $ jj log -r @-
-◉  yzlysuwt steve@steveklabnik.com 2024-02-29 00:35:12.000 -06:00 main f80a73c1
-│  Fill out a table of contents
+○  xrqonkvu reader@example.com 2026-12-29 08:20:00 f80a73c1
+│  Remember the milk
+~
 ```
 
 Let's give it a template instead:
 
 ```console
-$  jj log -r @- -T 'separate(" ", change_id, description.first_line())'
-◉  yzlysuwtylswszxknppsyqxqoktqpqpz Fill out a table of contents
+$ jj log -r @- -T 'separate(" ", change_id, description.first_line())'
+○  xrqonkvussotyxmlnqqmyznsrkqxoknu Remember the milk
 │
+~
 ```
 
 That's quite different! We've got a few things going on here:
@@ -33,9 +35,10 @@ That's quite different! We've got a few things going on here:
 What if we wanted a nicer change ID? We can do that:
 
 ```console
-$  jj log -r @- -T 'separate(" ", change_id.shortest(8), description.first_line())'
-◉  yzlysuwt Fill out a table of contents
+$ jj log -r @- -T 'separate(" ", change_id.shortest(8), description.first_line())'
+○  xrqonkvu Remember the milk
 │
+~
 ```
 
 The `shortest` method returns the shortest prefix of an ID, and the `8` we pass

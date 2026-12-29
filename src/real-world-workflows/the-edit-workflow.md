@@ -17,23 +17,15 @@ Let's see how to use `jj` this way.
 
 ## Create a new change to work on our feature.
 
-Let's create a feature that's un-doing our previous feature: we'll revert to
-`Hello, World!` only.
-
-Now, our previous workflow left `@` at an empty change. But if you use this
-workflow, `@` will often be on an existing change. So in the real use of this
-workflow, we'd start by:
+Our squash left us with an empty `@`. If we'd finished the previous
+feature right in `@`, we'd use `jj new -m "only print hello world"`
+to start the next one. Since our new change is already here, let's
+just give it a description.
 
 ```console
-$ jj new -m "only print hello world"
-```
-
-But since we have an empty change, what we'll actually do is:
-
-```console
-> jj describe -m "only print hello world"
-Working copy now at: ootnlvpt bb06f041 (empty) only print hello world
-Parent commit      : ywnkulko ed71bb54 print goodbye as well as hello
+$ jj describe -m "only print hello world"
+Working copy  (@) now at: ootnlvpt bb06f041 (empty) only print hello world
+Parent commit (@-)      : ywnkulko ed71bb54 print goodbye as well as hello
 ```
 
 We are now ready to do some work.
@@ -49,13 +41,11 @@ fn main() {
 ```
 
 Cool. We're done. In the best case, we're happy with this change, and we're done.
-When we begin more work we start it with `jj new -m ""` and get to work.
+When we begin more work we start it with `jj new` and get to work.
 
-But sometimes, when we're working on something, we realize we also want a
-different change, and maybe it relies on this one. For example, let's say that
-we were working on undoing this goodbye feature, but we realized we wanted
-to refactor printing out into its own function, because that's a terrible idea
-in practice and so makes for a good example to play around with.
+Well, almost. The people who are going to miss that goodbye would
+appreciate some better documentation. I'd like to add it in a separate
+change, one they could keep even if they reject my brilliant feature.
 
 What we want to do is make a new change before this one. So let's do that.
 
@@ -65,48 +55,38 @@ Let's try this:
 
 ```console
 $ jj new -B @ -m "add more comments"
-Rebased 1 descendant commits
-Working copy now at: nmptruqn 30a1f33b (empty) add more comments
-Parent commit      : ywnkulko ed71bb54 print goodbye as well as hello
+Rebased 1 descendant commits.
+Working copy  (@) now at: nmptruqn 30a1f33b (empty) add more comments
+Parent commit (@-)      : ywnkulko ed71bb54 print goodbye as well as hello
 Added 0 files, modified 1 files, removed 0 files
 ```
 
 We have a new flag to `jj new`, `-B`. This says to create the new change
 *before* the current one. That's exactly what we asked!
 
-The first line of the output should raise some eyebrows:
-
-```text
-Rebased 1 descendant commits
-```
-
-That's right, because we have created a change before the one we're on, it
-automatically rebased our original change. How can it do that? What if there
-are conflicts? Relax, we'll get there. All I'll say is something that's probably
-hard to believe: this operation will *always* succeed, and we will have our
-working copy at the commit we've just inserted. You won't learn how this works
-in this chapter, but in a future one.
+The original change has a different parent now. That's a *rebase*.
+Even if the edits overlap, `jj` can record a conflict in the child
+and let us continue. We'll try that in the next chapter.
 
 In the meantime, let's examine our log:
 
 ```console
 $ jj log
-◉  ootnlvpt steve@steveklabnik.com 2024-02-28 22:59:46.000 -06:00 be40656e
+○  ootnlvpt reader@example.com 2026-12-29 08:00:06 be40656e
 │  only print hello world
-@  nmptruqn steve@steveklabnik.com 2024-02-28 22:59:46.000 -06:00 30a1f33b
+@  nmptruqn reader@example.com 2026-12-29 08:00:06 30a1f33b
 │  (empty) add more comments
-◉  ywnkulko steve@steveklabnik.com 2024-02-28 22:09:40.000 -06:00 ed71bb54
+○  ywnkulko reader@example.com 2026-12-29 08:00:04 ed71bb54
 │  print goodbye as well as hello
-◉  puomrwxl steve@steveklabnik.com 2024-02-28 20:38:13.000 -06:00 7a096b8a
+○  puomrwxl reader@example.com 2026-12-29 08:00:02 7a096b8a
 │  it's important to comment our code
-◉  yyrsmnoo steve@steveklabnik.com 2024-02-28 20:24:56.000 -06:00 ac691d85
+○  yyrsmnoo reader@example.com 2026-12-29 08:00:01 ac691d85
 │  hello world
-◉  zzzzzzzz root() 00000000
+◆  zzzzzzzz root() 00000000
 ```
 
-We can see that `@` is at our new empty change, and that we have our original
-change, `ootnlvpt`, is after us. Some of you may recognize `ootnlvpt`: even
-though we rebased it on top of our current change, `nmptruqn`, the change ID
+Our new empty change is `@`. See our original change, `ootnlvpt`,
+one step above it? Even though we rebased it on top of our current change, `nmptruqn`, the change ID
 is the same. The commit changed from `bb06f041` to `be40656e`, though. The
 change ID is stable, but we can keep track of how the commit changes over time.
 Neat.
@@ -128,7 +108,7 @@ so that has returned. Here's what we want to end up with:
 
 ```rust
 /// A "Hello, world!" program.
-/// 
+///
 /// This is the best implementation of this program to ever exist.
 
 fn main() {
@@ -141,17 +121,15 @@ This is very silly. Regardless, we have finished. Let's see our current status:
 
 ```console
 $ jj st
-Rebased 1 descendant commits onto updated working copy
+Rebased 1 descendant commits onto updated working copy.
 Working copy changes:
-M src\main.rs
-Working copy : nmptruqn 90a2e97f add more comments
-Parent commit: ywnkulko ed71bb54 print goodbye as well as hello
+M src/main.rs
+Working copy  (@) : nmptruqn 90a2e97f add more comments
+Parent commit (@-): ywnkulko ed71bb54 print goodbye as well as hello
 ```
 
-Yet again, a rebase. Because we have changed the contents of our change,
-all of the changes that depend on it must be rebased. But again, this happens
-all the time, without fail. So it's not something you'll get stuck on at this
-stage.
+Another rebase. The comment is now part of the history of our
+“only print hello world” change too. Let's check.
 
 ## Return to our main change
 
@@ -160,49 +138,50 @@ do that, we could use `jj edit`, which is where this workflow gets its name from
 `jj edit` sets the working copy to the contents of a change, and now changes
 you make will update that change.
 
-Doing that would look like this:
-
-```console
-$ jj edit o
-```
-
-Since `o` is the unique prefix of `ootnlvpt`, our original feature change.
-However, looking up that revision is kind of annoying. Therefore, we can use a
-simpler command:
+I could use `jj edit ootnlvpt` with the ID from *my* log. Here we
+have exactly one child, so we can do this instead.
 
 ```console
 $ jj next --edit
-Working copy now at: ootnlvpt e13b2585 only print hello world
-Parent commit      : nmptruqn 90a2e97f refactor printing
-Added 0 files, modified 1 files, removed 0 files
+$ jj log -n 2
+$ cargo run --quiet
+Hello, world!
 ```
 
-`jj next` will move `@`, the working copy change, to the child of where it is
-now. The `--edit` flag means we're now going to be editing that change, whereas
-if you leave it off, it works more like a variant of `jj new`, making a new
-change based on top of that change.
+The comment is still there. The goodbye is gone. `jj prev --edit`
+would go back to editing the parent. With more than one child I'd
+look at `jj log` and pass the change ID I wanted to `jj edit`.
 
-Let's double check with `jj log`:
+## Why the flag?
+
+Let's try the other workflow for a moment. Note the ID of “only print
+hello world” first.
 
 ```console
-$ jj log
-@  ootnlvpt steve@steveklabnik.com 2024-02-28 23:26:44.000 -06:00 b5db7940
-│  only print hello world
-◉  nmptruqn steve@steveklabnik.com 2024-02-28 23:09:11.000 -06:00 90a2e97f
-│  add more comments
-◉  ywnkulko steve@steveklabnik.com 2024-02-28 22:09:40.000 -06:00 ed71bb54
-│  print goodbye as well as hello
-◉  puomrwxl steve@steveklabnik.com 2024-02-28 20:38:13.000 -06:00 7a096b8a
-│  it's important to comment our code
-◉  yyrsmnoo steve@steveklabnik.com 2024-02-28 20:24:56.000 -06:00 ac691d85
-│  hello world
-◉  zzzzzzzz root() 00000000
+$ jj new
+$ jj prev
+$ cargo run --quiet
+Hello, world!
+Goodbye, world!
+$ jj next
+$ cargo run --quiet
+Hello, world!
 ```
 
-That's correct, `@` is at our original change.
+Draw an empty circle just above the change you want to look at.
+That's our scratch change. With the default settings, plain `prev`
+and `next` navigate relative to its *parent* and give us an empty
+change on the result. In particular, `jj next` from the middle of
+a stack may fail to find a suitable sibling. `jj next --edit` there
+would edit a child directly.
 
-## Recap and thoughts
+Let's leave the scratch change and get back to the feature.
 
-This workflow is also a good alternative. If your brain thinks this way is better
-than the other way, that's great! A nice thing about the flexibility of these
-tools is you can work with them how you'd like!
+```console
+$ jj edit @-
+$ jj st
+```
+
+Check the change ID against the one you wrote down. We're back!
+Next let's take apart a change that got a little bigger than we meant
+it to.

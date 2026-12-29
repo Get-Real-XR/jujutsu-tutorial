@@ -1,11 +1,9 @@
 # Branching, merging, and conflicts
 
-You may have noticed that we haven't talked about branches at all yet. This is
-another significant difference between `jj` and `git`: `jj` prefers to use
-anonymous branches, rather than named ones. People sometimes call this a
-"branchless" workflow. In this chapter, we'll learn about how to do branches
-in the way `jj` prefers, and in the next chapter, we'll talk about named
-branches.
+We just made two independent changes in our proofreading repository.
+Which commands created the branches? Did you have to give either of
+them a name? Let's look at the shape of the history and try it again
+in `hello-world`.
 
 Here's what we're going to learn:
 

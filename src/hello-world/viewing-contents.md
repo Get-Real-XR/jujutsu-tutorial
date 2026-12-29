@@ -1,63 +1,56 @@
 # Viewing the contents of your repository with `jj log`
 
-Let's look at our chain of changes:
+Let's look at our chain of changes.
 
 ```console
-> jj log
-@  ywnkulko steve@steveklabnik.com 2024-02-28 20:40:00.000 -06:00 46b50ed7
+$ jj log
+@  ywnkulko reader@example.com 2026-12-29 08:00:03 46b50ed7
 │  (empty) (no description set)
-◉  puomrwxl steve@steveklabnik.com 2024-02-28 20:38:13.000 -06:00 7a096b8a
+○  puomrwxl reader@example.com 2026-12-29 08:00:02 7a096b8a
 │  it's important to comment our code
-◉  yyrsmnoo steve@steveklabnik.com 2024-02-28 20:24:56.000 -06:00 ac691d85
+○  yyrsmnoo reader@example.com 2026-12-29 08:00:01 ac691d85
 │  hello world
-◉  zzzzzzzz root() 00000000
+◆  zzzzzzzz root() 00000000
 ```
 
-As you can see, this is sort of like `git log`, but also very different. There's
-a bunch going on here, let's talk about various parts of this.
+Start at `@` and follow the line down. There's our comment, our first
+program, and the empty root. Each step takes us to a parent. Try
+`jj log -r @-`. Which one did you get?
 
-The very first character at the top left is an `@`. `@` is a special name for
-"whichever commit the working copy reflects." At first I kind of thought about it
-like `HEAD` in `git`, but that's not correct: `HEAD` is the most recent commit,
-but `@` represents the working copy, which may be "dirty" from `git`'s point
-of view. This is our first glimpse into the power of the index-less workflow,
-though we'll explore that fully in the next chapter. For this moment, just
-realize that we have one less concept, but haven't actually lost any of its
-power.
+I first thought of `@` as Git's `HEAD`. Close! In Git, `HEAD` tells
+you what's checked out. That might be a commit from ten years ago.
+In `jj` the edits you've saved and snapshotted are *in* a commit.
+That's `@`. In a simple [colocated checkout](../advanced/colocated-repositories.md)
+Git's `HEAD` will usually be a step behind, at `@-`.
 
-Next, we see the change ID. On the far right, we see the commit ID. This is
-because when viewing things this way, we almost certainly don't care about the
-commit ID: we care about the sequence of stable change identifiers. Between
-the two is the author and the time, and on the line below, we have our
-description.
+The default display gives us a few clues.
 
-At the bottom, we have our root commit, but instead of an author and a time,
-it says `root()`. This is a *revset*, which is a feature we'll explore later.
-But the short of it is this: `jj` has a really powerful way to select lists
-of revisions. `root()` is a function in this language (yes, it has functions)
-that returns the root commit.
+| Mark | What to look for |
+| --- | --- |
+| `@` | Our working copy |
+| `○` | An ordinary mutable commit |
+| `◆` | An immutable commit. Try making a child to do more work here. |
+| `×` | A conflict to investigate |
+| `~` | More history was left out here |
 
-One more thing: my text representation of the output of `jj log` was missing
-something. Here's a screenshot of my terminal, and you may notice something
-interesting:
+`jj log` chooses a useful selection. To see all visible commits try
+`jj log -r '::'`. In a big project you might be very happy to have
+that pager back.
 
-![colorized output in jj log](../images/log.png)
+## How much typing is this going to involve?
 
-The output has color, and a lot of it! But the most important bit is the
-highlights in the revision IDs and commit IDs. See how `yw` is in magenta,
-but the rest of the ID is in grey, `nkulko`? Similar to `git`, when talking
-about an ID, you only need to refer to the unique prefix, and not the whole ID.
-So that magenta bit is showing you said prefix; we could run commands that
-refer to `ywnkulko` or `yw` and they'd both work. Why is it two characters? Well,
-because we also have `yyrsmnoo`. But see how the middle change, `p` is the
-prefix and `uomrwxl` is in grey? Because this is the only change that starts with
-`p`. But since we have two changes starting with `y`, we need a second character
-to make them unique.
+With color on, take a look at the highlighted part of each ID. In
+my example two change IDs start with `y`. Which one would `y` mean?
+Exactly. `yw` picks out the first one and `yy` the other. `p` already
+identifies the comment all by itself.
 
-It's very cool that the UI is communicating this to us! And, it's also why the
-format of change IDs is pretty cool: by only using letters K-Z, there will never
-be a conflict with a commit ID.
+```console
+$ jj log -r @
+$ jj log -r @--
+```
 
-There are many more secrets to `jj log`, but for now, this is enough to be
-able to go back and look at all of your changes, so we're gonna keep it
-there. Let's recap what we've learned.
+Try replacing each expression with your own short change ID. Use your
+own prefixes throughout the book. Even a prefix that works today can
+become ambiguous as the repository grows.
+
+Okay. We've managed to find the comment. What did it actually say?

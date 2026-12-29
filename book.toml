@@ -1,5 +1,5 @@
 [book]
-authors = ["Steve Klabnik", "OpenAI Codex (GPT-6, additional chapters)"]
+authors = ["Steve Klabnik", "OpenAI Codex (GPT-6, revisions and additional chapters)"]
 language = "en"
 src = "src"
 title = "Steve's Jujutsu Tutorial (unofficial continuation)"

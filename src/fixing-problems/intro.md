@@ -1,4 +1,4 @@
-# Fixing Problems
+# Fixing problems
 
 I've decided that "Hello, world!" was a mistake.
 
@@ -48,6 +48,7 @@ you've *already* made a mistake.
 | A version of the program without a change that shipped | [Reverting changes](reverting-changes.md) |
 | A bookmark that moved several commands ago | [The operation log](operation-log.md) |
 | One file from an earlier draft of the same change | [The evolution log](obslog.md) |
+| A single change with two visible versions | [Divergence](divergence.md) |
 
 A word of warning before we start. For `jj` to get your work back, it
 has to have seen it at some point. Save your files and run `jj st`.

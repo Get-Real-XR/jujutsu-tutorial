@@ -10,4 +10,6 @@ Here's what we're going to learn:
 * Working on all your branches simultaneously
 * A pull request workflow called "Stacked PRs"
 * Workspaces that let you have multiple local checkouts
+* Handing work to an agent and reviewing an exact version
 * Using `git` and `jj` at the same time with colocated repositories
+* Testing every commit in a stack and finding the first failure

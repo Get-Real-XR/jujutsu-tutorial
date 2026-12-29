@@ -1,4 +1,4 @@
-# The Operation Log
+# The operation log
 
 It would be awfully handy if we could put our version control system
 under version control.
@@ -88,6 +88,18 @@ release: nxwytvyt 336affab Revert "Say hello"
 
 I love this. We got to visit the past for exactly one command. No
 need to remember how to get back.
+
+For a comparison across several operations, put the first operation
+ID and the last one from **your** list into this command, oldest first.
+
+```console
+$ jj op diff --from aaf7e3a307e5 --to 47d06ee98d6b
+```
+
+Notice that we see the move *and* the creation of `keep`. Restoring
+the old repository view with `jj op restore` would affect both. It
+can also change the view other workspaces depend on. I only want to
+undo the move. Luckily it has an ID of its own.
 
 ## Undoing just the move
 

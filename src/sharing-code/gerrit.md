@@ -1,42 +1,50 @@
-# Working with Gerrit
+# Using `jj` with Gerrit
 
-The Gerrit-based workflow prefers small commits that get reviewed individually,
-as "changelists" (CLs). `jj` is well suited for this workflow: each `jj` change
-can be a single CL which you can update over time. Each new update to a change
-is tracked as a new patchset, this will allow you to see how a
-change evolved over time directly in the UI.
+Suppose the reviewer on our first PR wanted to approve the comment
+today and discuss the goodbye tomorrow. With Gerrit that's a pretty
+ordinary thing to do. Each commit can be reviewed as its own change,
+often called a CL. The next version of that same change becomes a new
+*patch set*.
 
-## Change IDs
+This is an alternative for readers with a configured Gerrit project.
+There's no Gerrit server in our local Git exercise.
 
-Similar to `jj`'s change IDs, Gerrit associates commits with a common "change"
-using a `Change-Id` footer in the commits. When using the `jj gerrit upload`
-command, the footer is added automatically to all commits in the revset that
-don't already have one.
+## Two kinds of change ID
 
-## Push workflow
+You already know one of them. `jj` gives our work a change ID.
+Gerrit uses a `Change-Id` trailer in the commit message to associate
+the upload with a review on the same project and target branch.
 
-In a traditional Gerrit workflow, you push commits to the review server using
-`git push origin <rev>:refs/for/main`.
+If that trailer is missing, `jj gerrit upload` can generate one from
+the Jujutsu change ID. There's a wrinkle. It's added to the uploaded
+copy. The commit that comes back when the change lands can have a
+different hash from the one on your machine. Recognize that situation?
+We'll [try out divergence](../fixing-problems/divergence.md) later.
 
-JJ support this workflow natively thanks to the `jj gerrit upload` command.
-With this command you can upload revsets to Gerrit directly, if a JJ change is
-missing the change-id footer, the command will add it automatically. You can
-also modify the footer manually if you wish to associate a specific JJ change
-with an already existing Gerrit change.
+## What would get uploaded?
 
-If you want to triple check which commits will be modified and pushed with this
-command you can run `jj gerrit upload -r <revset> --remote-branch <branch-name> --dry-run`
+In a Gerrit checkout with the intended remote configured, substitute
+your target branch for `main`. Start by fetching from the server
+and reviewing the stack. Here the remote is named `origin`.
 
-### Remote branch selection
+```console
+$ jj git fetch --remote origin
+$ jj log -r 'main@origin..@'
+$ jj gerrit upload -r @ --remote-branch main --dry-run
+```
 
-When using `jj gerrit upload` you can either have a default remote branch
-selected or overwrite it with each upload.
+How many changes did the dry run propose? Even with `-r @`, ancestors
+missing from the remote can go along too. Every revision to be uploaded
+must be mutable. If you see an unexpected ancestor, check your base
+and remote before doing anything else.
 
-To configure a default remote branch please run:
-`jj config set --user gerrit.default-remote-branch <branch name>`
+To upload an approved selection to your review server, repeat the
+last command without `--dry-run`. Edit the original change for the
+next patch set. Keep its existing Gerrit trailer if it has one.
+Inspect the preview again.
 
-while if you want to change it for a specific push you can do:
-`jj gerrit upload -r <revset> --remote-branch <branch-name>`
-
-
-
+If you usually target the same branch in this checkout, you can set
+`jj config set --repo gerrit.default-remote-branch main`.
+The [Gerrit guide](https://docs.jj-vcs.dev/latest/gerrit/) also
+shows how to generate trailers locally. For the next section, we'll
+go back to working entirely on our own machine.
