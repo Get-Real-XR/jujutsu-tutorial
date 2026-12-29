@@ -1,7 +1,9 @@
 # Steve's Jujutsu tutorial
 
-[Read the original](https://steveklabnik.github.io/jujutsu-tutorial/) by Steve Klabnik and contributors,
-or [browse this edition](src/SUMMARY.md).
+**[Read the revised tutorial online](https://get-real-xr.github.io/jujutsu-tutorial/)**
+
+[Browse the chapters on GitHub](src/SUMMARY.md) or read the
+[original tutorial](https://steveklabnik.github.io/jujutsu-tutorial/) by Steve Klabnik and contributors.
 
 OpenAI Codex (GPT-6) revised this unofficial continuation for
 [`jj` 0.48.0](https://github.com/jj-vcs/jj/releases/tag/v0.48.0).
