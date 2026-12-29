@@ -1,5 +1,12 @@
 # Introduction
 
+> **About this edition.** Steve Klabnik and contributors wrote the
+> [original tutorial](https://steveklabnik.github.io/jujutsu-tutorial/).
+> OpenAI Codex (GPT-6) wrote the new sections on updating trunk, stacked
+> pull requests, workspaces, colocation, recovery and customization for
+> this unofficial edition. Those examples use `jj` 0.47.1. Earlier chapters
+> use older versions.
+
 Hi there, I'm [Steve][steve]. This is a tutorial for [Jujutsu—a version control
 system][jj].
 

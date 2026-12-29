@@ -10,4 +10,5 @@ Here's what we're going to learn:
 * Using named branches in `jj`
 * Working with remotes, e.g., GitHub
 * Adding commits to a pull request
+* Updating an open pull request when `trunk` changes
 * How to use `jj` with Gerrit rather than GitHub

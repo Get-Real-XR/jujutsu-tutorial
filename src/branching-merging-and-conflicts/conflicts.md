@@ -192,7 +192,7 @@ Added 0 files, modified 1 files, removed 0 files
 
 Here's `src/main.rs`:
 
-```rust
+```rust,compile_fail
 /// A "Hello, world!" program.
 /// 
 /// This is the best implementation of this program to ever exist.
