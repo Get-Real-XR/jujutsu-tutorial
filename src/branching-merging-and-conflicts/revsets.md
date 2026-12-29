@@ -7,10 +7,14 @@ IDs. But what if we want to talk about, for example, a range of commits?
 people say "revision" instead of "commit," and "revset" is just nicer to say
 than "comset", so it stuck.
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 We've already used a few. `jj log -r @-` asks for the parents of
 our working copy. `jj new @-` takes the same expression as a
 positional argument. Check the command's help for its default.
 For example, `jj log` without `-r` shows quite a bit more than `@`.
+
+</div>
 
 ## Symbols
 
@@ -20,6 +24,8 @@ the change containing the current working copy, but a change ID or commit ID
 are other examples of symbols.
 
 ## Operators
+
+<div class="revision" role="group" aria-label="Revised passage">
 
 With one parent, `jj squash` moves the contents of `@` into `@-`.
 Here's some more punctuation to play with.
@@ -36,6 +42,8 @@ Here's some more punctuation to play with.
 Try `jj log -r '@-::@'` and `jj log -r '@-..@'`. Here we have
 one parent. Which command included it? Now try swapping the ends
 of the second one. An empty set is a perfectly good answer.
+
+</div>
 
 ## Functions
 
@@ -59,6 +67,8 @@ More complex functions can take arguments:
 Now we can understand `heads(all())` from before: these are two functions, where
 we're asking for the head commits of every commit in the repository.
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 Revsets are very powerful, and very convenient. Would you like to find every
 commit you wrote containing the word "print" in the description? Try this:
 
@@ -66,12 +76,16 @@ commit you wrote containing the word "print" in the description? Try this:
 $ jj log -r 'mine() & description(substring:print)'
 ```
 
+</div>
+
 Another really useful revset function is `trunk()`:
 
 ```console
 $ jj log -r 'trunk()'
 ◆  zzzzzzzz root() 00000000
 ```
+
+<div class="revision" role="group" aria-label="Revised passage">
 
 That's the empty root in our new repository. `trunk()` is a
 configurable alias for the shared line of development. The default
@@ -93,3 +107,5 @@ README that it inherited without ever touching it.
 `jj help -k revsets` has the whole language. Later we'll [give our
 own expressions names](../customization/configuring-jj.md).
 For now let's merge our branches.
+
+</div>

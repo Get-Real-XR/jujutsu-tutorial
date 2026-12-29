@@ -24,10 +24,14 @@ Let's try it again:
 $ jj describe
 ```
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 Your editor opens with the current message. If you're surprised by
 the choice of editor, you can set `ui.editor` with `jj config set
 --user ui.editor "code --wait"`, for example, if you use VS Code.
 The editor needs to wait for you to finish.
+
+</div>
 
 This window shows my original message, "hello world," and then
 a bunch of lines that start with `JJ: `. As the final one mentions,
@@ -57,7 +61,11 @@ Working copy  (@) now at: yyrsmnoo ac691d85 hello world
 Parent commit (@-)      : zzzzzzzz 00000000 (empty) (no description set)
 ```
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 We only see that first line. Try `jj show -s @` to read the whole thing.
+
+</div>
 
 Eagle eyed readers may notice one other change. Let's take two of these outputs
 and put them next to each other:

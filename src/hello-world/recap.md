@@ -8,8 +8,12 @@ So here is our current workflow:
 4. We can look at our work with `jj st`.
 5. When we're done, we can start our next change with `jj new`.
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 Finally, we can review our repository's contents with `jj log` and
 examine one change with `jj show`.
+
+</div>
 
 This is... pretty simple! We don't need that many concepts to get started.
 Of course, we aren't yet able to do some very important things like "share our

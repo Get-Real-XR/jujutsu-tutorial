@@ -4,9 +4,13 @@ When I first heard of "anonymous branches," I got very confused. Git models
 branches as a pointer to a commit, and that pointer needs a name, so that's a
 branch.
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 Turns out I was thinking about two things at once. There's the
 shape of our history and there's the name we give to part of it.
 Let's draw the first one without bothering with the second.
+
+</div>
 
 ## What is a branch, conceptually?
 
@@ -25,11 +29,15 @@ because the graph of commits would look like this:
 
 ```
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 Both D and F have C as their parent. In Git you can make a commit
 with a detached `HEAD`. A branch is one way to keep it reachable.
 Tags and other refs can do that too, and a reflog can help you find
 a commit you left behind. Unreachable objects may eventually be
 garbage collected.
+
+</div>
 
 `jj` does not think about the world this way. Consider the diagram above: we
 didn't name any of these branches, yet the diagram still made sense. There's not
@@ -40,6 +48,8 @@ to different branches, even if they're not named.
 Let's see how this works.
 
 ## Creating two branches from the same commit
+
+<div class="revision" role="group" aria-label="Revised passage">
 
 Back in `hello-world`, check that `jj st` puts you at “only print
 hello world.” Let's do two different things on top of it.
@@ -57,6 +67,8 @@ Run `jj log` and find the change ID of the documentation. Try
 `jj file show -r ID README.md` with that ID. There it is!
 
 Let's edit `src/main.rs` to try out the functions:
+
+</div>
 
 ```rust
 /// A "Hello, world!" program.
@@ -79,6 +91,8 @@ fn print_goodbye() {
 
 This is pretty silly, but we'll use it further along in the tutorial.
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 ```console
 $ jj log -n 3
 @  rxzunpos reader@example.com 2026-12-29 09:30:22 7adbfc76
@@ -89,6 +103,8 @@ $ jj log -n 3
    only print hello world
 ~
 ```
+
+</div>
 
 We've got our two changes, and there's a fork in the road.
 
@@ -105,6 +121,8 @@ only have to name branches where adding a name adds some sort of value.
 Okay, but what if we had tons of branches? How would we be able to see them?
 In this view, with only two, it makes sense, but what if we had way more?
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 ```console
 $ jj log -r 'heads(all())'
 ```
@@ -115,3 +133,5 @@ haven't needed to name any yet.
 
 But what is that `heads(all())` stuff? It's a *revset*, and it's
 what we're going to talk about next.
+
+</div>

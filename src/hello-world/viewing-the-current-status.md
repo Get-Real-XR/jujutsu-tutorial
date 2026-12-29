@@ -1,5 +1,7 @@
 # Viewing the current status with `jj st`
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 ```console
 $ jj st --no-pager
 Working copy changes:
@@ -62,3 +64,5 @@ shortly.
 
 Both commits say `(no description set)`. Let's do something about one
 of those.
+
+</div>

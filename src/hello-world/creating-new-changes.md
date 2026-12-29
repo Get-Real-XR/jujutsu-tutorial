@@ -14,12 +14,16 @@ no description. But its parent is our previous change, `yyrsmnoo`.
 
 Let's check out `jj st`:
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 ```console
 $ jj st
 The working copy has no changes.
 Working copy  (@) : puomrwxl 01a35aad (empty) (no description set)
 Parent commit (@-): yyrsmnoo ac691d85 hello world
 ```
+
+</div>
 
 Nice, a clean working copy: all of our changes were made in `yyrsmnoo`, and
 we're starting this change fresh.

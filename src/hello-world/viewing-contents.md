@@ -1,5 +1,7 @@
 # Viewing the contents of your repository with `jj log`
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 Let's look at our chain of changes.
 
 ```console
@@ -54,3 +56,5 @@ own prefixes throughout the book. Even a prefix that works today can
 become ambiguous as the repository grows.
 
 Okay. We've managed to find the comment. What did it actually say?
+
+</div>

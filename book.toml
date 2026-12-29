@@ -6,3 +6,4 @@ title = "Steve's Jujutsu Tutorial (unofficial continuation)"
 
 [output.html]
 git-repository-url = "https://github.com/Get-Real-XR/jujutsu-tutorial"
+additional-css = ["theme/revisions.css"]

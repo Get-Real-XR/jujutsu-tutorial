@@ -35,6 +35,8 @@ If you're using another language, you may want to add something like
 `node_modules` if you're in JavaScript, or the equivalent of whatever language
 you're using.
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 Let's run the program once. That gives us a `Cargo.lock` file to
 commit, and a `target` directory full of things we just agreed to ignore.
 
@@ -55,3 +57,5 @@ our `jj` files.
 Already have a Git checkout? You can run `jj git init --colocate` at
 the root of a clean practice clone. We'll [try that route](../sharing-code/joining.md)
 later. For now, stay in `hello-world` and let's see what `jj` found.
+
+</div>

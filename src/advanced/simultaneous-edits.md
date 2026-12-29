@@ -6,6 +6,8 @@ WHAT?!?" I was asking questions on the `jj` Discord, and one of the developers,
 
 > Also. I can rebase all my branches simultaneously too.
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 Let's try that. We'll do it with two branches. I have enough trouble
 remembering what I'm doing on one.
 
@@ -169,3 +171,5 @@ even if it's an inconvenient color in your log.
 We've been going to quite a bit of trouble to keep the branches
 independent. Next we're going to make one that absolutely needs
 the other. Return to `hello-world`.
+
+</div>

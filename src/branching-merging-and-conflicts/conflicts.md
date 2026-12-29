@@ -27,6 +27,8 @@ fn print_hello() {
 }
 ```
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 Now let's work on a different idea based on the very same starting
 point. I think we've written one too many printing functions.
 
@@ -35,6 +37,8 @@ $ jj new @- -m "refactor printing"
 ```
 
 Both calls have come back. Replace the file again.
+
+</div>
 
 ```rust
 /// A "Hello, world!" program.
@@ -50,6 +54,8 @@ fn print(m: &str) {
     println!("{m}")
 }
 ```
+
+<div class="revision" role="group" aria-label="Revised passage">
 
 What happens if we move the removal on top of the refactoring?
 
@@ -119,6 +125,8 @@ Edit the file directly, or use `jj resolve --tool :editor src/main.rs`
 to open it in your configured editor. Keep the new helper and its
 comment. Remove the goodbye and all the markers. Here's my entire file.
 
+</div>
+
 ```rust
 /// A "Hello, world!" program.
 ///
@@ -133,6 +141,8 @@ fn print(m: &str) {
     println!("{m}")
 }
 ```
+
+<div class="revision" role="group" aria-label="Revised passage">
 
 ```console
 $ jj st
@@ -163,3 +173,5 @@ $ jj log -n 2
 
 Next we're going to share this work with somebody who uses Git.
 We're finally going to have to come up with a name.
+
+</div>

@@ -1,9 +1,13 @@
 # The Squash Workflow
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 If you like `git add -p`, I have a little experiment for you. Let's
 build a commit a piece at a time. The first thing we're going to do
 is give the commit a description. The second thing we're going to do
 is stop editing it.
+
+</div>
 
 The workflow goes like this:
 
@@ -97,6 +101,8 @@ Parent commit (@-)      : ywnkulko ed71bb54 print goodbye as well as hello
 Lots of changes here! `@` is now empty, with no description, and the parent is
 now no longer empty. Our changes are now in `ywnkulko`.
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 ## A little less than everything
 
 We only had one modified file. We could have typed `jj squash src/main.rs`
@@ -168,3 +174,5 @@ $ jj diff -r @-
 
 We have a fresh empty change on top of our goodbye. Next I'd like to
 try a workflow where we [edit the change itself](the-edit-workflow.md).
+
+</div>

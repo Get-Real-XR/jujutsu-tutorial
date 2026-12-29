@@ -1,0 +1,11 @@
+/* Leave room for the line on narrow screens without moving the text. */
+.content:has(.revision) {
+    margin-inline-start: -10px;
+    padding-inline-start: 15px;
+}
+
+.revision {
+    margin-inline-start: -14px;
+    padding-inline-start: 13px;
+    border-inline-start: 1px solid rgba(128, 128, 128, 0.6);
+}

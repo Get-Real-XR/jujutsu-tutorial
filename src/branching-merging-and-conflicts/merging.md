@@ -1,5 +1,7 @@
 # Merging anonymous branches
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 ```console
 $ jj log -r 'heads(all())'
 ```
@@ -145,3 +147,5 @@ too.
 A rebase can be refused, for instance if we'd rewrite an immutable
 commit. But what if the problem is simply that two people changed
 the same line? Let's find out.
+
+</div>

@@ -1,5 +1,7 @@
 # Bookmarks and named branches
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 We've managed to make several branches without coming up with a single
 branch name. Unfortunately, “the one where I took out the goodbye
 for the second time” is going to be a little hard to type into GitHub.
@@ -66,3 +68,5 @@ $ jj log -r 'trunk | @'
 ```
 
 One commit, two ways of referring to it. Time to share it.
+
+</div>

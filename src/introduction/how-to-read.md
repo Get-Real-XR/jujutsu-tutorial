@@ -8,6 +8,8 @@ This tutorial is *intended* to be read from front to back. You can even follow
 along with the examples if you'd like. But I'm not your dad, you can do whatever
 you'd like.
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 Start in an empty directory outside any other repository. We'll make
 a Rust program called `hello-world` and keep coming back to it. For
 the parts about sharing, we'll even make our own little Git server
@@ -25,6 +27,8 @@ and the [handoff exercise](../advanced/handoffs.md). The
 [Git quick reference](../git-reference.md) is for the day after you
 finish the book, when you remember reading about a command somewhere.
 
+</div>
+
 ## Hello, world!
 
 In this section, we show off the very core concepts of `jj`: repositories,
@@ -37,10 +41,14 @@ harder time understanding later sections.
 
 ## Real-World Workflows
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 The workflow we developed in "Hello, world!" works, but isn't as pleasant as it
 should be. There are two basic workflows that are used by the majority of `jj`
 enthusiasts, and so we go over both of them in detail. Then we take a big
 change apart and put it back together.
+
+</div>
 
 ## Branching, merging, and conflicts
 
@@ -68,8 +76,12 @@ to make it easier to understand. This section will show you the power of `jj`'s
 various primitive operations by some practical workflows you may decide to
 incorporate into your usage of `jj`.
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 Additionally, we'll cover some advanced features of the tool: workspaces and
 colocated repositories. We’ll hand off work and test each commit in a stack.
+
+</div>
 
 ## Fixing problems
 
@@ -77,10 +89,14 @@ At some point, you'll probably make some sort of mistake. Maybe you combine two
 commits you didn't intend to combine. Maybe you tried to fix a merge conflict,
 but you don't like where you ended up.
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 We'll use three logs to answer three different questions. Which
 changes went into this program? What did I just do to my repository?
 And where's the draft I liked better? Save your files and take
 snapshots along the way. `jj` can only help recover work it has seen.
+
+</div>
 
 ## Customizing your experience
 

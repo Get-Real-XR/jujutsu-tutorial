@@ -5,7 +5,8 @@
 > OpenAI Codex (GPT-6) revised the examples for
 > [`jj` 0.48.0](https://github.com/jj-vcs/jj/releases/tag/v0.48.0)
 > and wrote the additional material in this unofficial edition.
-> The sidebar marks newly filled and added sections with 🤖.
+> A 🤖 in the sidebar marks new lessons. A thin line in the margin marks
+> revised passages.
 > The introduction below is Steve's original account.
 
 Hi there, I'm [Steve][steve]. This is a tutorial for [Jujutsu—a version control

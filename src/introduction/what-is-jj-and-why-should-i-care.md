@@ -21,6 +21,8 @@ your VCS sandbox that are very difficult with `git`.
 I know that sounds like a huge claim, but I believe that the rest of this
 tutorial will show you why.
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 There's one other reason to give `jj` a try. Everyone else on your
 project can keep using Git. You can even use the same checkout!
 
@@ -30,5 +32,7 @@ experiment you never gave a branch name? We'll [try exactly that](../advanced/co
 Before leaving `jj`, give work you want to keep a Git branch and check
 what made it across. Keep the original repository for its local operation
 log and earlier drafts.
+
+</div>
 
 [jj]: https://github.com/jj-vcs/jj

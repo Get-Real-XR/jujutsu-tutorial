@@ -17,6 +17,8 @@ Let's see how to use `jj` this way.
 
 ## Create a new change to work on our feature.
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 Our squash left us with an empty `@`. If we'd finished the previous
 feature right in `@`, we'd use `jj new -m "only print hello world"`
 to start the next one. Since our new change is already here, let's
@@ -27,6 +29,8 @@ $ jj describe -m "only print hello world"
 Working copy  (@) now at: ootnlvpt bb06f041 (empty) only print hello world
 Parent commit (@-)      : ywnkulko ed71bb54 print goodbye as well as hello
 ```
+
+</div>
 
 We are now ready to do some work.
 
@@ -40,12 +44,16 @@ fn main() {
 }
 ```
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 Cool. We're done. In the best case, we're happy with this change, and we're done.
 When we begin more work we start it with `jj new` and get to work.
 
 Well, almost. The people who are going to miss that goodbye would
 appreciate some better documentation. I'd like to add it in a separate
 change, one they could keep even if they reject my brilliant feature.
+
+</div>
 
 What we want to do is make a new change before this one. So let's do that.
 
@@ -64,9 +72,13 @@ Added 0 files, modified 1 files, removed 0 files
 We have a new flag to `jj new`, `-B`. This says to create the new change
 *before* the current one. That's exactly what we asked!
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 The original change has a different parent now. That's a *rebase*.
 Even if the edits overlap, `jj` can record a conflict in the child
 and let us continue. We'll try that in the next chapter.
+
+</div>
 
 In the meantime, let's examine our log:
 
@@ -128,8 +140,12 @@ Working copy  (@) : nmptruqn 90a2e97f add more comments
 Parent commit (@-): ywnkulko ed71bb54 print goodbye as well as hello
 ```
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 Another rebase. The comment is now part of the history of our
 “only print hello world” change too. Let's check.
+
+</div>
 
 ## Return to our main change
 
@@ -137,6 +153,8 @@ Now that we're done, we're going to go back to editing our original commit. To
 do that, we could use `jj edit`, which is where this workflow gets its name from.
 `jj edit` sets the working copy to the contents of a change, and now changes
 you make will update that change.
+
+<div class="revision" role="group" aria-label="Revised passage">
 
 I could use `jj edit ootnlvpt` with the ID from *my* log. Here we
 have exactly one child, so we can do this instead.
@@ -185,3 +203,5 @@ $ jj st
 Check the change ID against the one you wrote down. We're back!
 Next let's take apart a change that got a little bigger than we meant
 it to.
+
+</div>

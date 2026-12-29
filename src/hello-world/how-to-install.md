@@ -1,5 +1,7 @@
 # How to install `jj`
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 I'm going to do something slightly ridiculous. The first program I'd
 like you to check for in this tutorial about switching from Git is Git.
 
@@ -41,3 +43,5 @@ $ jj config set --user user.email "reader@example.com"
 Why do this so early? We haven't even made a commit yet!
 
 Well, we're about to. A little earlier than you might expect.
+
+</div>

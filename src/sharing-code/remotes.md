@@ -1,5 +1,7 @@
 # Working with remotes, e.g., GitHub
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 Our project needs a home. How about the directory next door?
 
 ## Our own little Git server
@@ -115,3 +117,5 @@ push = "origin"
 
 Our practice project only needs `origin`. Let's go see what it
 looks like to somebody arriving for the first time.
+
+</div>

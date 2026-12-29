@@ -2,6 +2,8 @@
 
 Oh no! Someone has asked for changes to our pull request.
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 > Could the documentation say what the function does, instead of
 > asking somebody to add some documentation?
 
@@ -130,3 +132,5 @@ $ jj git push --remote origin -b topic
 ```
 
 Leave the PR open. Meanwhile somebody's been working on `trunk`.
+
+</div>

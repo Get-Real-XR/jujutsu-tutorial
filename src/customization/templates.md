@@ -4,6 +4,8 @@ Just like revsets are a functional language that allow you to describe a set of
 commits, templates are a typed functional language that allows you to customize
 the output of commands in `jj`.
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 A bunch of commands support `-T` or `--template` to allow you to customize their
 output. For example, right now `@` is on an empty commit, so let's refresh
 ourselves on what the default log looks like for its parent. Here's an example
@@ -15,6 +17,8 @@ $ jj log -r @-
 │  Remember the milk
 ~
 ```
+
+</div>
 
 Let's give it a template instead:
 
@@ -49,6 +53,8 @@ suggest reading [the documentation on templates][templates] to learn all of the
 details.
 
 [templates]: https://docs.jj-vcs.dev/latest/templates/
+
+<div class="revision" role="group" aria-label="Revised passage">
 
 ## Putting it all together
 
@@ -126,3 +132,5 @@ addresses, and commit hashes after all, you already know the command.
 ```console
 $ jj log
 ```
+
+</div>

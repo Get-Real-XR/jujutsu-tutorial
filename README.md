@@ -7,8 +7,8 @@
 
 OpenAI Codex (GPT-6) revised this unofficial continuation for
 [`jj` 0.48.0](https://github.com/jj-vcs/jj/releases/tag/v0.48.0).
-The sidebar marks filled-in and new lessons with 🤖. Existing
-chapters have also been updated.
+A 🤖 in the sidebar marks new lessons. A thin line in the margin marks
+revised passages.
 
 The [installation lesson](src/hello-world/how-to-install.md) covers the
 tools for the exercises. You can follow the pull request examples using

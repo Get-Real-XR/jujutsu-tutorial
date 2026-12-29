@@ -1,5 +1,7 @@
 # Using `jj` with Gerrit
 
+<div class="revision" role="group" aria-label="Revised passage">
+
 Suppose the reviewer on our first PR wanted to approve the comment
 today and discuss the goodbye tomorrow. With Gerrit that's a pretty
 ordinary thing to do. Each commit can be reviewed as its own change,
@@ -48,3 +50,5 @@ If you usually target the same branch in this checkout, you can set
 The [Gerrit guide](https://docs.jj-vcs.dev/latest/gerrit/) also
 shows how to generate trailers locally. For the next section, we'll
 go back to working entirely on our own machine.
+
+</div>
